@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SupportTickets.API/SupportTickets.API.csproj" />
+  <Project Path="SupportTickets.Application/SupportTickets.Application.csproj" />
+  <Project Path="SupportTickets.Domain/SupportTickets.Domain.csproj" />
+  <Project Path="SupportTickets.Infrastructure/SupportTickets.Infrastructure.csproj" />
+</Solution>

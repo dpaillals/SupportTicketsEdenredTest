@@ -1,0 +1,45 @@
+.modal-backdrop-page {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  padding: 1rem;
+  overflow-y: auto;
+  z-index: 1050;
+}
+
+.modal-content {
+  border: 0;
+  border-radius: 1rem;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: #e5e7eb;
+}
+
+.comments-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.comments-table th,
+.comments-table td {
+  vertical-align: middle;
+}
+
+.comment-card {
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.stacked-modal-content {
+  display: grid;
+  gap: 1rem;
+}
+
+.vertical-form {
+  display: grid;
+  gap: 1rem;
+}

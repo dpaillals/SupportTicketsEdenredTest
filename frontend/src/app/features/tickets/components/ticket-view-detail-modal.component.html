@@ -1,0 +1,108 @@
+<div *ngIf="active" class="modal-backdrop-page">
+  <div class="modal d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content shadow">
+        <div class="modal-header">
+          <div>
+            <h1 class="modal-title fs-4 mb-0">{{ ticket?.title || 'Detalle del ticket' }}</h1>
+            <p class="text-muted mb-0">Detalle del ticket y cambio de estado</p>
+          </div>
+          <button type="button" class="btn-close" aria-label="Close" (click)="close()"></button>
+        </div>
+
+        <div class="modal-body">
+          <div *ngIf="loading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p class="mt-3 mb-0">Cargando ticket...</p>
+          </div>
+
+          <div *ngIf="!loading && ticket" class="stacked-modal-content">
+            <section class="card border-0 bg-light">
+              <div class="card-body d-grid gap-3">
+                <div>
+                  <h2 class="h5 mb-2">Descripción</h2>
+                  <p class="mb-0">{{ ticket.description }}</p>
+                </div>
+
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="badge text-bg-primary">{{ statusText(ticket.status) }}</span>
+                  <span class="badge text-bg-secondary">{{ priorityText(ticket.priority) }}</span>
+                  <span class="badge text-bg-light border">{{ ticket.createdBy }}</span>
+                </div>
+
+                <dl class="row mb-0 g-3">
+                  <dt class="col-12 col-sm-3">Creado</dt>
+                  <dd class="col-12 col-sm-9 mb-0">{{ ticket.createdAt | date:'short' }}</dd>
+
+                  <dt class="col-12 col-sm-3">Actualizado</dt>
+                  <dd class="col-12 col-sm-9 mb-0">{{ ticket.updatedAt | date:'short' }}</dd>
+                </dl>
+
+                <form [formGroup]="statusForm" (ngSubmit)="updateStatus()" class="vertical-form">
+                  <div>
+                    <label class="form-label">Estado</label>
+                    <select class="form-select" formControlName="status">
+                      <option [value]="0">Open</option>
+                      <option [value]="1">InProgress</option>
+                      <option [value]="2">Resolved</option>
+                      <option [value]="3">Closed</option>
+                    </select>
+                  </div>
+
+                  <small class="text-muted" *ngIf="ticket && (ticket.status === 2 || ticket.priority === 3)">
+                    Este ticket quedó en solo lectura por su estado o prioridad.
+                  </small>
+
+                  <button type="submit" class="btn btn-primary align-self-start" [disabled]="statusForm.disabled || savingStatus">
+                    {{ savingStatus ? 'Guardando estado...' : 'Guardar estado' }}
+                  </button>
+                </form>
+              </div>
+            </section>
+
+            <section class="card border-0">
+              <div class="card-body">
+                <h2 class="h5 mb-1">Comentarios</h2>
+
+                <form [formGroup]="commentForm" (ngSubmit)="addComment()" class="vertical-form mb-3">
+                  <div>
+                    <label class="form-label">Comentario</label>
+                    <div class="input-group">
+                      <input class="form-control" formControlName="text" placeholder="Escribe un comentario" />
+                      <button type="submit" class="btn btn-success" [disabled]="commentForm.disabled || commentForm.invalid || savingComment">
+                        {{ savingComment ? 'Guardando...' : 'Agregar' }}
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <div *ngIf="commentsLoading" class="text-muted py-3">
+                  Cargando comentarios...
+                </div>
+
+                <div *ngIf="!commentsLoading && comments.length === 0" class="text-muted py-3">
+                  Todavía no hay comentarios.
+                </div>
+
+                <div *ngIf="!commentsLoading && comments.length > 0" class="comments-list">
+                  <article class="comment-card" *ngFor="let c of comments">
+                    <div class="d-flex justify-content-between gap-3 mb-2">
+                      <strong>{{ c.createdBy }}</strong>
+                      <small class="text-muted">{{ c.updatedAt | date:'short' }}</small>
+                    </div>
+                    <p class="mb-0">{{ c.text }}</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="modal-footer justify-content-between">
+          <small class="text-muted" *ngIf="loading">Cargando ticket...</small>
+          <button type="button" class="btn btn-outline-secondary ms-auto" (click)="close()">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

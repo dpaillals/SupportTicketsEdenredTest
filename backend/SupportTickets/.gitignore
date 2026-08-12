@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio / Rider / VS Code artifacts
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ASP.NET Core local/development files
+appsettings.Development.json
+Properties/launchSettings.json
+
+# Logs
+*.log
+logs/
+
+# Test and coverage output
+TestResults/
+coverage/
+
+# IDE metadata
+.idea/
+.vscode/
